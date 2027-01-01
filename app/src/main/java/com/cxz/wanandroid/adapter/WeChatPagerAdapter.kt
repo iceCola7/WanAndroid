@@ -24,7 +24,12 @@ class WeChatPagerAdapter(private val list: MutableList<WXChapterBean>, fm: Fragm
         }
     }
 
-    override fun getItem(position: Int): Fragment = fragments[position]
+    override fun getItem(position: Int): Fragment {
+        while (fragments.size <= position) {
+            fragments.add(KnowledgeFragment.getInstance(list[fragments.size].id))
+        }
+        return fragments[position]
+    }
 
     override fun getCount(): Int = list.size
 
